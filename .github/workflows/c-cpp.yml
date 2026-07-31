@@ -1,0 +1,28 @@
+name: Compilar Mod Menu
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup Android NDK
+        uses: nsetup/setup-ndk@v1
+        with:
+          ndk-version: r21e
+
+      - name: Compilar librerias
+        run: |
+          ndk-build
+
+      - name: Subir APK o SO
+        uses: actions/upload-artifact@v3
+        with:
+          name: EliezerStore-Libs
+          path: libs/
+          
